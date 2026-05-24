@@ -164,3 +164,51 @@ create policy "Deal participants can insert messages"
 
 -- alter publication supabase_realtime add table public.messages;
 -- alter publication supabase_realtime add table public.deals;
+
+-- ==========================================
+-- ADSWAP v2.0 - NOTIFICATIONS & REVIEWS
+-- ==========================================
+
+-- 1. Таблица Уведомлений (Notifications)
+create table if not exists public.notifications (
+    id uuid default gen_random_uuid() primary key,
+    user_id uuid references public.profiles(id) not null,
+    type text not null,
+    title text not null,
+    message text not null,
+    link text,
+    is_read boolean default false,
+    created_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
+alter table public.notifications enable row level security;
+
+create policy "Пользователи видят только свои уведомления" 
+    on public.notifications for select using (auth.uid() = user_id);
+
+create policy "Пользователи могут отмечать свои уведомления прочитанными" 
+    on public.notifications for update using (auth.uid() = user_id);
+
+create policy "Любой авторизованный может отправлять уведомления" 
+    on public.notifications for insert with check (auth.uid() is not null);
+
+
+-- 2. Таблица Отзывов (Reviews)
+create table if not exists public.reviews (
+    id uuid default gen_random_uuid() primary key,
+    deal_id uuid references public.deals(id) not null,
+    reviewer_id uuid references public.profiles(id) not null,
+    target_id uuid references public.profiles(id) not null,
+    rating integer check (rating >= 1 and rating <= 5) not null,
+    comment text,
+    created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+    unique(deal_id, reviewer_id)
+);
+
+alter table public.reviews enable row level security;
+
+create policy "Все могут читать отзывы" 
+    on public.reviews for select using (true);
+
+create policy "Участник сделки может оставить отзыв" 
+    on public.reviews for insert with check (auth.uid() = reviewer_id);

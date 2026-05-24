@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Globe, Plus, HandshakeIcon, Clock, ArrowRight } from 'lucide-react'
 import type { Website, Deal } from '@/lib/types'
+import MatchmakingSection from '@/components/dashboard/MatchmakingSection'
 
 function DealStatusBadge({ status }: { status: string }) {
   const map = {
@@ -84,7 +85,7 @@ export default async function DashboardPage() {
           </div>
           {mySites && mySites.length > 0 ? (
             <div className="flex flex-col gap-2">
-              {mySites.map((site: Website) => (
+              {mySites.map((site: any) => (
                 <Link key={site.id} href={`/sites/${site.id}`}
                   className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group">
                   <div className="w-9 h-9 rounded-lg bg-navy-50 border border-gray-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
@@ -123,18 +124,18 @@ export default async function DashboardPage() {
           </div>
           {incomingDeals && incomingDeals.length > 0 ? (
             <div className="flex flex-col gap-3">
-              {incomingDeals.map((deal: Deal & { initiator?: { full_name: string } }) => (
+              {incomingDeals.map((deal: any) => (
                 <Link key={deal.id} href={`/deals/${deal.id}`}
                   className="flex items-center gap-3 p-3 rounded-lg border border-yellow-100 bg-yellow-50 hover:bg-yellow-100 transition-colors group">
                   <div className="w-9 h-9 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-700 font-bold text-sm flex-shrink-0">
-                    {(deal.initiator as { full_name: string } | undefined)?.full_name?.[0] ?? '?'}
+                    {deal.initiator?.full_name?.[0] ?? '?'}
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-navy-900">
-                      {(deal.initiator as { full_name: string } | undefined)?.full_name ?? 'Пользователь'} предлагает обмен
+                      {deal.initiator?.full_name ?? 'Пользователь'} предлагает обмен
                     </p>
                     <p className="text-xs text-gray-500 truncate">
-                      {(deal.site_from as { name: string } | null)?.name} ↔ {(deal.site_to as { name: string } | null)?.name}
+                      {deal.site_from?.name} ↔ {deal.site_to?.name}
                     </p>
                   </div>
                   <ArrowRight size={14} className="text-gray-300 group-hover:text-gray-500 flex-shrink-0" />
@@ -150,6 +151,8 @@ export default async function DashboardPage() {
           )}
         </div>
       </div>
+
+      <MatchmakingSection userId={user.id} />
 
       {/* Recent deals table */}
       {myDeals && myDeals.length > 0 && (
@@ -169,13 +172,13 @@ export default async function DashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {myDeals.map((deal: Deal) => (
+                {myDeals.map((deal: any) => (
                   <tr key={deal.id} className="border-b border-gray-50 hover:bg-gray-50">
                     <td className="py-3 pr-4 font-medium text-navy-900 truncate max-w-[150px]">
-                      {(deal.site_from as { name: string } | null)?.name ?? '—'}
+                      {deal.site_from?.name ?? '—'}
                     </td>
                     <td className="py-3 pr-4 text-gray-600 truncate max-w-[150px]">
-                      {(deal.site_to as { name: string } | null)?.name ?? '—'}
+                      {deal.site_to?.name ?? '—'}
                     </td>
                     <td className="py-3 pr-4"><DealStatusBadge status={deal.status} /></td>
                     <td className="py-3 text-right">

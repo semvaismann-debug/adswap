@@ -4,6 +4,7 @@ import { Globe, Users, MapPin, ArrowRight } from 'lucide-react'
 import type { Website } from '@/lib/types'
 import { CATEGORIES } from '@/lib/types'
 import clsx from 'clsx'
+import UserRating from '@/components/reviews/UserRating'
 
 const CATEGORY_COLORS: Record<string, string> = {
   technology:    'bg-blue-100 text-blue-700',
@@ -65,9 +66,12 @@ export default function SiteCard({ site }: { site: Website }) {
             </span>
           )}
         </div>
-        <span className={clsx('text-xs font-medium px-2 py-0.5 rounded-full', CATEGORY_COLORS[site.category] ?? CATEGORY_COLORS.other)}>
-          {categoryLabel}
-        </span>
+        <div className="flex items-center gap-2">
+          <UserRating userId={site.owner_id} />
+          <span className={clsx('text-xs font-medium px-2 py-0.5 rounded-full', CATEGORY_COLORS[site.category] ?? CATEGORY_COLORS.other)}>
+            {categoryLabel}
+          </span>
+        </div>
       </div>
 
       <div className="flex items-center justify-end text-navy-600 text-xs font-medium gap-1 opacity-0 group-hover:opacity-100 transition-opacity -mt-2">

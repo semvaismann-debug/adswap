@@ -31,10 +31,12 @@ export default function ChatSection({
   dealId,
   initialMessages,
   userId,
+  otherUserId,
 }: {
   dealId: string
   initialMessages: MessageWithSender[]
   userId: string
+  otherUserId?: string
 }) {
   const [messages, setMessages] = useState<MessageWithSender[]>(initialMessages)
   const [text, setText] = useState('')
@@ -96,6 +98,16 @@ export default function ChatSection({
 
     if (!error && data) {
       setMessages(prev => prev.map(m => m.id === optimistic.id ? { ...data } : m))
+      
+      if (otherUserId) {
+        await supabase.from('notifications').insert({
+          user_id: otherUserId,
+          type: 'new_message',
+          title: 'Новое сообщение',
+          message: trimmed.length > 50 ? trimmed.substring(0, 47) + '...' : trimmed,
+          link: `/deals/${dealId}`
+        })
+      }
     } else {
       setMessages(prev => prev.filter(m => m.id !== optimistic.id))
     }

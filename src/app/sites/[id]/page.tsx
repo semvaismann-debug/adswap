@@ -7,6 +7,8 @@ import { CATEGORIES } from '@/lib/types'
 import ProposeDealButton from './ProposeDealButton'
 import EditSiteSection from './EditSiteSection'
 
+import type { Metadata, ResolvingMetadata } from 'next'
+
 type Params = Promise<{ id: string }>
 
 function formatTraffic(n: number | null): string {
@@ -14,6 +16,34 @@ function formatTraffic(n: number | null): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
   if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K`
   return String(n)
+}
+
+export async function generateMetadata(
+  { params }: { params: Params },
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const { id } = await params
+  const supabase = await createClient()
+  
+  const { data: site } = await supabase
+    .from('websites')
+    .select('name, description, category')
+    .eq('id', id)
+    .single()
+    
+  if (!site) return {}
+  
+  const categoryLabel = CATEGORIES.find(c => c.value === site.category)?.label ?? site.category
+  
+  return {
+    title: `${site.name} — Обмен рекламой на AdSwap`,
+    description: site.description || `Сайт в категории "${categoryLabel}" ищет партнеров для обмена трафиком.`,
+    openGraph: {
+      title: `${site.name} | AdSwap`,
+      description: site.description || `Сайт в категории "${categoryLabel}" ищет партнеров для обмена трафиком.`,
+      type: 'article',
+    }
+  }
 }
 
 export default async function SitePage({ params }: { params: Params }) {

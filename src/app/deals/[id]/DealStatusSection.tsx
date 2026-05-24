@@ -12,7 +12,7 @@ const STATUS_INFO = {
   done:        { label: 'Завершено',    color: 'text-green-700 bg-green-50 border-green-200',    icon: PartyPopper },
 }
 
-export default function DealStatusSection({ dealId, status }: { dealId: string; status: DealStatus }) {
+export default function DealStatusSection({ dealId, status, otherUserId }: { dealId: string; status: DealStatus, otherUserId?: string }) {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const router = useRouter()
@@ -24,6 +24,15 @@ export default function DealStatusSection({ dealId, status }: { dealId: string; 
   const update = async (newStatus: DealStatus) => {
     setLoading(true)
     await supabase.from('deals').update({ status: newStatus }).eq('id', dealId)
+    if (otherUserId) {
+      await supabase.from('notifications').insert({
+        user_id: otherUserId,
+        type: 'status_changed',
+        title: 'Статус сделки изменен',
+        message: `Новый статус: ${STATUS_INFO[newStatus].label}`,
+        link: `/deals/${dealId}`
+      })
+    }
     router.refresh()
     setLoading(false)
     setOpen(false)

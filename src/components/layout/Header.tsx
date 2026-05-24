@@ -4,8 +4,10 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import type { User } from '@supabase/supabase-js'
+import type { User, Session } from '@supabase/supabase-js'
 import { Zap, Menu, X } from 'lucide-react'
+import NotificationsBell from './NotificationsBell'
+import { ThemeToggle } from './ThemeToggle'
 
 export default function Header() {
   const [user, setUser] = useState<User | null>(null)
@@ -16,7 +18,7 @@ export default function Header() {
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUser(data.user))
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e: string, session: Session | null) => {
       setUser(session?.user ?? null)
     })
     return () => subscription.unsubscribe()
@@ -29,7 +31,7 @@ export default function Header() {
       .select('id', { count: 'exact', head: true })
       .eq('receiver_id', user.id)
       .eq('status', 'negotiating')
-      .then(({ count }) => setPendingDeals(count ?? 0))
+      .then(({ count }: { count: number | null }) => setPendingDeals(count ?? 0))
   }, [user])
 
   const handleSignOut = async () => {
@@ -60,6 +62,8 @@ export default function Header() {
                     </span>
                   )}
                 </Link>
+                <NotificationsBell userId={user.id} />
+                <ThemeToggle />
                 <Link href="/sites/add" className="btn-primary text-sm py-1.5 px-3">+ Добавить сайт</Link>
                 <button onClick={handleSignOut} className="text-gray-400 hover:text-white text-sm transition-colors">Выйти</button>
               </>
@@ -84,6 +88,9 @@ export default function Header() {
               <Link href="/deals" onClick={() => setMenuOpen(false)} className="text-gray-300 flex items-center gap-2">
                 Сделки {pendingDeals > 0 && <span className="bg-red-500 text-white text-xs rounded-full px-1.5">{pendingDeals}</span>}
               </Link>
+              <div className="py-2 border-y border-white/10">
+                <NotificationsBell userId={user.id} />
+              </div>
               <Link href="/sites/add" onClick={() => setMenuOpen(false)} className="text-gray-300">+ Добавить сайт</Link>
               <button onClick={handleSignOut} className="text-gray-400 text-left">Выйти</button>
             </>

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowLeft, Globe } from 'lucide-react'
 import ChatSection from './ChatSection'
 import DealStatusSection from './DealStatusSection'
+import ReviewForm from '@/components/reviews/ReviewForm'
 import type { DealStatus } from '@/lib/types'
 
 type Params = Promise<{ id: string }>
@@ -85,8 +86,13 @@ export default async function DealPage({ params }: { params: Params }) {
         </div>
       </div>
 
-      <DealStatusSection dealId={id} status={deal.status as DealStatus} />
-      <ChatSection dealId={id} initialMessages={messages ?? []} userId={user.id} />
+      <DealStatusSection dealId={id} status={deal.status as DealStatus} otherUserId={(partner as { id: string })?.id} />
+      
+      {deal.status === 'done' && partner && (
+        <ReviewForm dealId={id} reviewerId={user.id} targetId={(partner as { id: string }).id} />
+      )}
+
+      <ChatSection dealId={id} initialMessages={messages ?? []} userId={user.id} otherUserId={(partner as { id: string })?.id} />
     </div>
   )
 }

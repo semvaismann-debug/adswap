@@ -61,6 +61,15 @@ export default function ProposeDealButton({ siteId, siteName, mySites, userId, r
         .single()
 
       if (dealError) throw dealError
+
+      await supabase.from('notifications').insert({
+        user_id: receiverId,
+        type: 'new_deal',
+        title: 'Новое предложение обмена',
+        message: `Предложен обмен с сайтом ${siteName}`,
+        link: `/deals/${deal.id}`
+      })
+
       setSuccess(true)
       setTimeout(() => router.push(`/deals/${deal.id}`), 800)
     } catch (err: unknown) {

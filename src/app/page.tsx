@@ -3,13 +3,34 @@ import CatalogSection from '@/components/sites/CatalogSection'
 import { Zap } from 'lucide-react'
 import Link from 'next/link'
 
-export default async function HomePage() {
+type Props = {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
+
+export default async function HomePage(props: Props) {
+  const searchParams = await props.searchParams
+  const q = typeof searchParams.q === 'string' ? searchParams.q : ''
+  const category = typeof searchParams.category === 'string' ? searchParams.category : ''
+  const page = typeof searchParams.page === 'string' ? parseInt(searchParams.page, 10) : 1
+  const PAGE_SIZE = 12
+
   const supabase = await createClient()
 
-  const { data: sites, count } = await supabase
-    .from('websites')
-    .select('*, profiles(full_name)', { count: 'exact' })
+  let query = supabase.from('websites').select('*, profiles(full_name)', { count: 'exact' })
+
+  if (q) {
+    query = query.or(`name.ilike.%${q}%,url.ilike.%${q}%,description.ilike.%${q}%`)
+  }
+  if (category) {
+    query = query.eq('category', category)
+  }
+
+  const from = (page - 1) * PAGE_SIZE
+  const to = from + PAGE_SIZE - 1
+
+  const { data: sites, count } = await query
     .order('created_at', { ascending: false })
+    .range(from, to)
 
   return (
     <div>
@@ -56,8 +77,14 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* Catalog — client component for filtering/search */}
-      <CatalogSection initialSites={sites ?? []} />
+      {/* Catalog — server-side filtered */}
+      <CatalogSection 
+        initialSites={sites ?? []}
+        totalCount={count ?? 0}
+        initialQ={q}
+        initialCategory={category}
+        currentPage={page}
+      />
     </div>
   )
 }

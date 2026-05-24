@@ -1,16 +1,30 @@
 'use client'
 
-import { useState, useMemo, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import SiteCard from './SiteCard'
 import { CATEGORIES, type Website } from '@/lib/types'
 import { Search, ChevronDown, X, Check } from 'lucide-react'
 
 const PAGE_SIZE = 12
 
-export default function CatalogSection({ initialSites }: { initialSites: Website[] }) {
-  const [q, setQ] = useState('')
-  const [category, setCategory] = useState('')
-  const [page, setPage] = useState(1)
+export default function CatalogSection({ 
+  initialSites, 
+  totalCount, 
+  initialQ, 
+  initialCategory, 
+  currentPage 
+}: { 
+  initialSites: Website[]
+  totalCount: number
+  initialQ: string
+  initialCategory: string
+  currentPage: number
+}) {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  
+  const [q, setQ] = useState(initialQ)
   const [sortOpen, setSortOpen] = useState(false)
   const sortRef = useRef<HTMLDivElement>(null)
 
@@ -22,32 +36,47 @@ export default function CatalogSection({ initialSites }: { initialSites: Website
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  const countByCategory = useMemo(() => {
-    const map: Record<string, number> = {}
-    initialSites.forEach(s => { map[s.category] = (map[s.category] ?? 0) + 1 })
-    return map
-  }, [initialSites])
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
 
-  const filtered = useMemo(() => {
-    let list = [...initialSites]
-    if (q) {
-      const lq = q.toLowerCase()
-      list = list.filter(s =>
-        s.name.toLowerCase().includes(lq) ||
-        s.url.toLowerCase().includes(lq) ||
-        (s.description ?? '').toLowerCase().includes(lq)
-      )
+  const pushParams = (newQ?: string, newCategory?: string, newPage?: number) => {
+    const params = new URLSearchParams(searchParams.toString())
+    if (newQ !== undefined) {
+      if (newQ) params.set('q', newQ)
+      else params.delete('q')
     }
-    if (category) list = list.filter(s => s.category === category)
-    return list
-  }, [initialSites, q, category])
+    if (newCategory !== undefined) {
+      if (newCategory) params.set('category', newCategory)
+      else params.delete('category')
+    }
+    if (newPage !== undefined) {
+      if (newPage > 1) params.set('page', newPage.toString())
+      else params.delete('page')
+    }
+    router.push(`/?${params.toString()}`, { scroll: false })
+  }
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
-  const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+  const handleCategory = (cat: string) => { 
+    pushParams(undefined, cat, 1)
+    setSortOpen(false) 
+  }
 
-  const handleCategory = (cat: string) => { setCategory(cat); setPage(1); setSortOpen(false) }
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value
+    setQ(val)
+    pushParams(val, undefined, 1)
+  }
 
-  const activeCategoryLabel = CATEGORIES.find(c => c.value === category)?.label
+  const handleSearchReset = () => {
+    setQ('')
+    pushParams('', undefined, 1)
+  }
+
+  const handleResetAll = () => {
+    setQ('')
+    router.push('/', { scroll: false })
+  }
+
+  const activeCategoryLabel = CATEGORIES.find(c => c.value === initialCategory)?.label
 
   return (
     <section id="catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -58,14 +87,14 @@ export default function CatalogSection({ initialSites }: { initialSites: Website
           <input
             type="text"
             value={q}
-            onChange={e => { setQ(e.target.value); setPage(1) }}
+            onChange={handleSearchChange}
             placeholder="Поиск по названию, URL или описанию..."
             className="input-base pl-9 h-11"
           />
         </div>
         {q && (
           <button
-            onClick={() => { setQ(''); setPage(1) }}
+            onClick={handleSearchReset}
             className="btn-secondary h-11 px-4 text-sm"
           >
             Сбросить
@@ -76,7 +105,7 @@ export default function CatalogSection({ initialSites }: { initialSites: Website
       {/* Results header + dropdown */}
       <div className="flex items-center justify-between mb-6 gap-4">
         <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2 flex-wrap min-w-0">
-          {category ? (
+          {initialCategory ? (
             <>
               <span className="text-gray-500 font-normal text-base hidden sm:inline">Категория:</span>
               <span>{activeCategoryLabel}</span>
@@ -91,7 +120,7 @@ export default function CatalogSection({ initialSites }: { initialSites: Website
           ) : (
             <span>{q ? 'Результаты поиска' : 'Все сайты'}</span>
           )}
-          <span className="text-sm font-normal text-gray-400">({filtered.length})</span>
+          <span className="text-sm font-normal text-gray-400">({totalCount})</span>
         </h2>
 
         {/* Category dropdown */}
@@ -113,21 +142,16 @@ export default function CatalogSection({ initialSites }: { initialSites: Website
               <button
                 onClick={() => handleCategory('')}
                 className={`w-full flex items-center justify-between px-4 py-2.5 text-sm transition-colors ${
-                  !category ? 'bg-navy-900 text-white font-medium' : 'text-gray-700 hover:bg-gray-50'
+                  !initialCategory ? 'bg-navy-900 text-white font-medium' : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
                 <span>Все категории</span>
-                <span className={`text-xs rounded-full px-2 py-0.5 font-normal ${!category ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'}`}>
-                  {initialSites.length}
-                </span>
               </button>
 
               <div className="h-px bg-gray-100 mx-3" />
 
               {CATEGORIES.map(cat => {
-                const count = countByCategory[cat.value] ?? 0
-                if (count === 0) return null
-                const isActive = category === cat.value
+                const isActive = initialCategory === cat.value
                 return (
                   <button
                     key={cat.value}
@@ -140,9 +164,6 @@ export default function CatalogSection({ initialSites }: { initialSites: Website
                       {isActive && <Check size={13} />}
                       {cat.label}
                     </span>
-                    <span className={`text-xs rounded-full px-2 py-0.5 font-normal ${isActive ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'}`}>
-                      {count}
-                    </span>
                   </button>
                 )
               })}
@@ -152,14 +173,14 @@ export default function CatalogSection({ initialSites }: { initialSites: Website
       </div>
 
       {/* Grid */}
-      {paginated.length > 0 ? (
+      {initialSites.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {paginated.map(site => <SiteCard key={site.id} site={site} />)}
+          {initialSites.map(site => <SiteCard key={site.id} site={site} />)}
         </div>
       ) : (
         <div className="text-center py-20 text-gray-400">
           <Search size={40} className="mx-auto mb-4 opacity-30" />
-          {initialSites.length === 0 ? (
+          {!q && !initialCategory ? (
             <>
               <p className="text-lg font-medium text-gray-600">Каталог пока пуст</p>
               <p className="text-sm mt-1">Станьте первым — добавьте свой сайт</p>
@@ -169,7 +190,7 @@ export default function CatalogSection({ initialSites }: { initialSites: Website
             <>
               <p className="text-lg font-medium">Ничего не найдено</p>
               <p className="text-sm mt-1">Попробуйте изменить запрос или убрать фильтр</p>
-              <button onClick={() => { setQ(''); setCategory(''); setPage(1) }} className="btn-primary mt-4">
+              <button onClick={handleResetAll} className="btn-primary mt-4">
                 Сбросить фильтры
               </button>
             </>
@@ -180,12 +201,12 @@ export default function CatalogSection({ initialSites }: { initialSites: Website
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex justify-center gap-2 mt-10">
-          {page > 1 && (
-            <button onClick={() => setPage(p => p - 1)} className="btn-secondary px-4 py-2 text-sm">← Назад</button>
+          {currentPage > 1 && (
+            <button onClick={() => pushParams(undefined, undefined, currentPage - 1)} className="btn-secondary px-4 py-2 text-sm">← Назад</button>
           )}
-          <span className="flex items-center px-4 py-2 text-sm text-gray-500">{page} / {totalPages}</span>
-          {page < totalPages && (
-            <button onClick={() => setPage(p => p + 1)} className="btn-secondary px-4 py-2 text-sm">Вперёд →</button>
+          <span className="flex items-center px-4 py-2 text-sm text-gray-500">{currentPage} / {totalPages}</span>
+          {currentPage < totalPages && (
+            <button onClick={() => pushParams(undefined, undefined, currentPage + 1)} className="btn-secondary px-4 py-2 text-sm">Вперёд →</button>
           )}
         </div>
       )}

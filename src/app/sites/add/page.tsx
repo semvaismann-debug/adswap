@@ -36,6 +36,17 @@ export default function AddSitePage() {
       let url = form.url.trim()
       if (!url.startsWith('http')) url = 'https://' + url
 
+      try {
+        new URL(url)
+      } catch (e) {
+        throw new Error('Пожалуйста, введите корректный URL (например, example.com)')
+      }
+
+      const { data: existing } = await supabase.from('websites').select('id').eq('url', url).maybeSingle()
+      if (existing) {
+        throw new Error('Сайт с таким URL уже добавлен в каталог.')
+      }
+
       const { error: insertError } = await supabase.from('websites').insert({
         owner_id: user.id,
         name: form.name.trim(),
