@@ -115,7 +115,7 @@ export default function AddSitePage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1.5">Гео аудитории</label>
             <input type="text" value={form.geo} onChange={e => set('geo', e.target.value)}
-              placeholder="RU, UA, BY" className="input-base" />
+              placeholder="Москва, СПБ, РФ" className="input-base" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1.5">URL логотипа</label>
