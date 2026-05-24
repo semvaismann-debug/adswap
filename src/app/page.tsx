@@ -15,6 +15,7 @@ export default async function HomePage(props: Props) {
   const PAGE_SIZE = 12
 
   const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
 
   let query = supabase.from('websites').select('*, profiles(full_name)', { count: 'exact' })
 
@@ -49,9 +50,15 @@ export default async function HomePage(props: Props) {
             Найдите партнёров для взаимного размещения рекламы. Бесплатно, прозрачно, напрямую.
           </p>
           <div className="flex gap-3 justify-center">
-            <Link href="/auth" className="bg-blue-500 hover:bg-blue-400 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
-              Начать бесплатно
-            </Link>
+            {user ? (
+              <Link href="/dashboard" className="bg-blue-500 hover:bg-blue-400 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                Перейти в дашборд
+              </Link>
+            ) : (
+              <Link href="/auth" className="bg-blue-500 hover:bg-blue-400 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                Начать бесплатно
+              </Link>
+            )}
             <a href="#catalog" className="btn-secondary py-3 px-6">
               Смотреть каталог
             </a>
