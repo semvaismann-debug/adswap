@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,25 +8,107 @@
   * {
     box-sizing: border-box;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-gray-50 text-gray-900 font-sans antialiased;
+    @apply bg-white text-ink antialiased font-sans;
+  }
+  ::selection {
+    background: #BFF93F;
+    color: #0B1215;
   }
 }
 
 @layer components {
+  /* --- Кнопки: пилюли в стиле премиум-лендинга --- */
   .btn-primary {
-    @apply bg-navy-900 text-white px-4 py-2 rounded-lg font-medium hover:bg-navy-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-white px-5 py-2.5 rounded-full font-medium text-sm
+      transition-all duration-300 hover:bg-ink-600 hover:shadow-lift hover:-translate-y-0.5
+      active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 bg-lime text-ink px-5 py-2.5 rounded-full font-semibold text-sm
+      transition-all duration-300 hover:bg-lime-dark hover:shadow-lime hover:-translate-y-0.5
+      active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-secondary {
-    @apply bg-white text-navy-900 px-4 py-2 rounded-lg font-medium border border-gray-200 hover:border-navy-300 hover:bg-navy-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 bg-white text-ink px-5 py-2.5 rounded-full font-medium text-sm border border-ink-100
+      transition-all duration-300 hover:border-ink-400 hover:bg-cream hover:-translate-y-0.5
+      active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-outline {
-    @apply border border-navy-900 text-navy-900 px-4 py-2 rounded-lg font-medium hover:bg-navy-900 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 border border-ink text-ink px-5 py-2.5 rounded-full font-medium text-sm
+      transition-all duration-300 hover:bg-ink hover:text-white hover:-translate-y-0.5
+      active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 text-ink-400 px-4 py-2 rounded-full font-medium text-sm
+      transition-colors duration-200 hover:text-ink hover:bg-cream;
   }
   .input-base {
-    @apply w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy-500 focus:border-transparent transition-all;
+    @apply w-full bg-white border border-ink-100 rounded-full px-4 py-2.5 text-sm
+      focus:outline-none focus:ring-2 focus:ring-lime focus:border-transparent
+      transition-all placeholder:text-ink-200;
   }
   .card {
-    @apply bg-white rounded-xl border border-gray-100 shadow-sm;
+    @apply bg-white rounded-3xl border border-ink-100 shadow-soft;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  }
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/60;
   }
 }
+
+@layer utilities {
+  .font-display {
+    font-family: 'Unbounded', 'Inter', system-ui, sans-serif;
+  }
+  .text-gradient-lime-pink {
+    background: linear-gradient(100deg, #0B1215 15%, #4f55e9 50%, #FFA9E9 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-mesh {
+    background:
+      radial-gradient(52rem 34rem at 12% -6%, #FFD9F0 0%, transparent 62%),
+      radial-gradient(46rem 30rem at 88% 4%, #EDFFC2 0%, transparent 60%),
+      radial-gradient(40rem 28rem at 78% 88%, #D8F7C8 0%, transparent 58%),
+      radial-gradient(34rem 24rem at 8% 92%, #FFE9DB 0%, transparent 56%),
+      #FDFEFB;
+  }
+  .ny-mesh {
+    background:
+      radial-gradient(38rem 22rem at 85% 0%, #EDFFC2 0%, transparent 58%),
+      radial-gradient(34rem 22rem at 8% 100%, #FFD9F0 0%, transparent 56%),
+      linear-gradient(180deg, #10161A 0%, #0B1215 100%);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+  /* Появление блоков при скролле */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .animate-blob, .animate-marquee, .animate-floaty { animation: none; }
+  }
+}
+
+/* Тонкий скроллбар под стиль сайта */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F6F7F4; }
+::-webkit-scrollbar-thumb { background: #C9D1CC; border-radius: 8px; border: 2px solid #F6F7F4; }
+::-webkit-scrollbar-thumb:hover { background: #0B1215; }
