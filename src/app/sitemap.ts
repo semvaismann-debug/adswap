@@ -11,22 +11,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { data: websites } = await supabase.from('websites').select('id, created_at')
 
   const siteEntries: MetadataRoute.Sitemap = (websites || []).map((site) => ({
-    url: `https://adswap.app/sites/${site.id}`,
+    url: `https://adswap.space/sites/${site.id}`,
     lastModified: site.created_at,
     changeFrequency: 'weekly',
     priority: 0.8,
   }))
 
-
   return [
     {
-      url: 'https://adswap.app',
+      url: 'https://adswap.space',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1,
     },
     {
-      url: 'https://adswap.app/dashboard',
+      url: 'https://adswap.space/dashboard',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.5,
