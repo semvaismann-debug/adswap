@@ -23,7 +23,7 @@ const config: Config = {
           900: '#1e2461',
           950: '#0f1240',
         },
-        // Премиум-палитра AdSwap (референс wowblogger.ru)
+        // Брендовые цвета — одинаковы в обеих темах
         ink: {
           DEFAULT: '#0B1215',
           600: '#28302F',
@@ -40,7 +40,23 @@ const config: Config = {
           DEFAULT: '#FFA9E9',
           soft: '#FFD9F0',
         },
-        cream: '#F6F7F4',
+        // Семантические темы (светлая ↔ тёмная через CSS-переменные)
+        bg:      'rgb(var(--c-bg) / <alpha-value>)',
+        fg: {
+          DEFAULT: 'rgb(var(--c-fg) / <alpha-value>)',
+          600: 'rgb(var(--c-fg-600) / <alpha-value>)',
+          400: 'rgb(var(--c-fg-400) / <alpha-value>)',
+          200: 'rgb(var(--c-fg-200) / <alpha-value>)',
+        },
+        surface: {
+          DEFAULT: 'rgb(var(--c-surface) / <alpha-value>)',
+          2: 'rgb(var(--c-surface-2) / <alpha-value>)',
+          3: 'rgb(var(--c-surface-3) / <alpha-value>)',
+        },
+        line: 'rgb(var(--c-line) / <alpha-value>)',
+        brand:    'rgb(var(--c-brand) / <alpha-value>)',
+        onbrand:  'rgb(var(--c-onbrand) / <alpha-value>)',
+        tile:     'rgb(var(--c-tile) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
