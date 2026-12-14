@@ -3,6 +3,7 @@ import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import Snowfall from '@/components/marketing/Snowfall'
+import { ThemeProvider } from '@/components/layout/ThemeProvider'
 
 export const metadata: Metadata = {
   title: 'AdSwap — обмен рекламой и взаимный пиар напрямую',
@@ -25,14 +26,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru" suppressHydrationWarning>
-      <body className="flex flex-col min-h-screen bg-white text-ink">
-        {/* Снег идёт по всему сайту в новогоднем окне (20 дек — 10 янв) */}
-        <Snowfall />
-        <Header />
-        <main className="flex-1 relative">
-          {children}
-        </main>
-        <Footer />
+      <body className="flex flex-col min-h-screen bg-bg text-fg">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          {/* Снег идёт по всему сайту в новогоднем окне (10 дек — 10 янв) — в обеих темах */}
+          <Snowfall />
+          <Header />
+          <main className="flex-1 relative">
+            {children}
+          </main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )
