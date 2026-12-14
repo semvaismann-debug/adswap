@@ -30,13 +30,13 @@ export default function FAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(0)
 
   return (
-    <section className="bg-cream">
+    <section className="bg-surface-2">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="text-center mb-10 sm:mb-14">
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-ink mb-4">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-fg mb-4">
             Частые <span className="text-gradient-lime-pink">вопросы</span>
           </h2>
-          <p className="text-ink-400 text-sm sm:text-base">
+          <p className="text-fg-400 text-sm sm:text-base">
             Коротко о главном перед первой сделкой
           </p>
         </div>
@@ -48,7 +48,7 @@ export default function FAQ() {
               <div
                 key={item.q}
                 className={`card overflow-hidden transition-all duration-300 ${
-                  open ? 'shadow-lift border-ink-200' : 'hover:border-ink-200'
+                  open ? 'shadow-lift border-fg-200' : 'hover:border-fg-200'
                 }`}
               >
                 <button
@@ -56,13 +56,13 @@ export default function FAQ() {
                   className="w-full flex items-center justify-between gap-4 px-5 sm:px-7 py-5 text-left"
                   aria-expanded={open}
                 >
-                  <span className="font-semibold text-ink text-sm sm:text-base">{item.q}</span>
+                  <span className="font-semibold text-fg text-sm sm:text-base">{item.q}</span>
                   <span
                     className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
-                      open ? 'bg-lime rotate-45' : 'bg-cream group-hover:bg-ink-100'
+                      open ? 'bg-lime rotate-45' : 'bg-surface-2 group-hover:bg-surface-3'
                     }`}
                   >
-                    <Plus size={16} className={open ? 'text-ink' : 'text-ink-400'} />
+                    <Plus size={16} className={open ? 'text-ink' : 'text-fg-400'} />
                   </span>
                 </button>
                 <div
@@ -70,7 +70,7 @@ export default function FAQ() {
                   style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 sm:px-7 pb-6 text-sm text-ink-400 leading-relaxed">
+                    <p className="px-5 sm:px-7 pb-6 text-sm text-fg-400 leading-relaxed">
                       {item.a}
                     </p>
                   </div>
