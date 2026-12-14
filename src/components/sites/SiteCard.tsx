@@ -17,7 +17,7 @@ const CATEGORY_STYLES: Record<string, string> = {
   travel:        'bg-yellow-50 text-yellow-700',
   food:          'bg-red-50 text-red-700',
   fashion:       'bg-pink-50 text-pink-700',
-  other:         'bg-cream text-ink-600',
+  other:         'bg-surface-2 text-fg-600',
 }
 
 function formatTraffic(n: number | null): string {
@@ -50,27 +50,27 @@ export default function SiteCard({ site }: { site: Website }) {
       )}
 
       <div className="flex items-start gap-3">
-        <div className="w-12 h-12 rounded-2xl bg-cream border border-ink-100 flex items-center justify-center flex-shrink-0 overflow-hidden group-hover:bg-lime-soft transition-colors duration-300">
+        <div className="w-12 h-12 rounded-2xl bg-surface-2 border border-line flex items-center justify-center flex-shrink-0 overflow-hidden group-hover:bg-lime-soft transition-colors duration-300">
           {site.logo_url ? (
             <Image src={site.logo_url} alt={site.name} width={48} height={48} className="object-contain" />
           ) : (
-            <Globe size={22} className="text-ink-400" />
+            <Globe size={22} className="text-fg-400" />
           )}
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-ink truncate group-hover:text-ink-600 transition-colors">
+          <h3 className="font-semibold text-fg truncate group-hover:text-fg-600 transition-colors">
             {site.name}
           </h3>
-          <p className="text-xs text-ink-200 truncate">{site.url}</p>
+          <p className="text-xs text-fg-200 truncate">{site.url}</p>
         </div>
       </div>
 
       {site.description && (
-        <p className="text-sm text-ink-400 line-clamp-2 leading-relaxed">{site.description}</p>
+        <p className="text-sm text-fg-400 line-clamp-2 leading-relaxed">{site.description}</p>
       )}
 
-      <div className="flex items-center justify-between mt-auto pt-3 border-t border-ink-100">
-        <div className="flex items-center gap-3 text-xs text-ink-400">
+      <div className="flex items-center justify-between mt-auto pt-3 border-t border-line">
+        <div className="flex items-center gap-3 text-xs text-fg-400">
           {site.traffic && (
             <span className="flex items-center gap-1">
               <Users size={12} />
@@ -86,13 +86,13 @@ export default function SiteCard({ site }: { site: Website }) {
         </div>
         <div className="flex items-center gap-2">
           <UserRating userId={site.owner_id} />
-          <span className={clsx('chip text-ink-600', CATEGORY_STYLES[site.category] ?? CATEGORY_STYLES.other)}>
+          <span className={clsx('chip text-fg-600', CATEGORY_STYLES[site.category] ?? CATEGORY_STYLES.other)}>
             {categoryLabel}
           </span>
         </div>
       </div>
 
-      <div className="flex items-center justify-end text-ink text-xs font-medium gap-1 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 -mt-2">
+      <div className="flex items-center justify-end text-fg text-xs font-medium gap-1 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 -mt-2">
         Подробнее <ArrowRight size={12} />
       </div>
     </Link>
