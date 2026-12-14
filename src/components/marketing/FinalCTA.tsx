@@ -16,14 +16,14 @@ export default function FinalCTA({ isAuthenticated }: FinalCTAProps) {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
         <Reveal>
-          <div className="chip bg-white/80 backdrop-blur border border-ink-100 text-ink-600 mb-6 shadow-soft">
+          <div className="chip bg-surface/80 backdrop-blur border border-line text-fg-600 mb-6 shadow-soft">
             <Zap size={13} className="text-lime-dark" />
             Каталог только открывается — сейчас проще всех попасть в топ
           </div>
-          <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight mb-5">
+          <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-fg leading-tight mb-5">
             Готовы попробовать <span className="text-gradient-lime-pink">AdSwap?</span>
           </h2>
-          <p className="text-ink-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
+          <p className="text-fg-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
             Добавьте свою площадку за пару минут и найдите первого партнёра уже сегодня.
             Бесплатно и без комиссии — навсегда.
           </p>
