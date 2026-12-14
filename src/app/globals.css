@@ -12,19 +12,49 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white text-ink antialiased font-sans;
+    @apply bg-bg text-fg antialiased font-sans;
   }
   ::selection {
     background: #BFF93F;
     color: #0B1215;
   }
+
+  /* ---------- Темы: светлая (восходящее солнце) и тёмная (новогодняя ночь) ---------- */
+  :root {
+    --c-bg: 255 255 255;
+    --c-fg: 11 18 21;
+    --c-fg-600: 40 48 47;
+    --c-fg-400: 90 102 99;
+    --c-fg-200: 180 188 184;
+    --c-surface: 255 255 255;
+    --c-surface-2: 246 247 244;
+    --c-surface-3: 234 238 235;
+    --c-line: 228 233 228;
+    --c-brand: 11 18 21;
+    --c-onbrand: 255 255 255;
+    --c-tile: 11 18 21;
+  }
+  .dark {
+    --c-bg: 12 18 21;
+    --c-fg: 243 246 242;
+    --c-fg-600: 205 213 208;
+    --c-fg-400: 148 162 154;
+    --c-fg-200: 96 108 104;
+    --c-surface: 19 26 30;
+    --c-surface-2: 13 19 22;
+    --c-surface-3: 30 39 44;
+    --c-line: 42 52 57;
+    --c-brand: 191 249 63;
+    --c-onbrand: 11 18 21;
+    --c-tile: 31 41 46;
+  }
 }
 
 @layer components {
-  /* --- Кнопки: пилюли в стиле премиум-лендинга --- */
+  /* --- Кнопки: пилюли --- */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-ink text-white px-5 py-2.5 rounded-full font-medium text-sm
-      transition-all duration-300 hover:bg-ink-600 hover:shadow-lift hover:-translate-y-0.5
+    @apply inline-flex items-center justify-center gap-2 bg-brand text-onbrand px-5 py-2.5 rounded-full font-medium text-sm
+      transition-all duration-300 hover:opacity-90 hover:shadow-lift hover:-translate-y-0.5
       active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none;
   }
   .btn-accent {
@@ -33,32 +63,32 @@
       active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 bg-white text-ink px-5 py-2.5 rounded-full font-medium text-sm border border-ink-100
-      transition-all duration-300 hover:border-ink-400 hover:bg-cream hover:-translate-y-0.5
+    @apply inline-flex items-center justify-center gap-2 bg-surface text-fg px-5 py-2.5 rounded-full font-medium text-sm border border-line
+      transition-all duration-300 hover:border-fg-200 hover:bg-surface-2 hover:-translate-y-0.5
       active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 border border-ink text-ink px-5 py-2.5 rounded-full font-medium text-sm
-      transition-all duration-300 hover:bg-ink hover:text-white hover:-translate-y-0.5
+    @apply inline-flex items-center justify-center gap-2 border border-fg text-fg px-5 py-2.5 rounded-full font-medium text-sm
+      transition-all duration-300 hover:bg-fg hover:text-bg hover:-translate-y-0.5
       active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 text-ink-400 px-4 py-2 rounded-full font-medium text-sm
-      transition-colors duration-200 hover:text-ink hover:bg-cream;
+    @apply inline-flex items-center justify-center gap-2 text-fg-400 px-4 py-2 rounded-full font-medium text-sm
+      transition-colors duration-200 hover:text-fg hover:bg-surface-2;
   }
   .input-base {
-    @apply w-full bg-white border border-ink-100 rounded-full px-4 py-2.5 text-sm
+    @apply w-full bg-surface border border-line rounded-full px-4 py-2.5 text-sm
       focus:outline-none focus:ring-2 focus:ring-lime focus:border-transparent
-      transition-all placeholder:text-ink-200;
+      transition-all placeholder:text-fg-200;
   }
   .card {
-    @apply bg-white rounded-3xl border border-ink-100 shadow-soft;
+    @apply bg-surface rounded-3xl border border-line shadow-soft;
   }
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
   }
   .glass {
-    @apply bg-white/70 backdrop-blur-xl border border-white/60;
+    @apply bg-surface/70 backdrop-blur-xl border border-white/60;
   }
 }
 
@@ -67,7 +97,13 @@
     font-family: 'Unbounded', 'Inter', system-ui, sans-serif;
   }
   .text-gradient-lime-pink {
-    background: linear-gradient(100deg, #0B1215 15%, #4f55e9 50%, #FFA9E9 85%);
+    background: linear-gradient(100deg, #4f55e9 15%, #8f7bff 50%, #FFA9E9 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .text-gradient-lime-pink {
+    background: linear-gradient(100deg, #BFF93F 10%, #EDFFC2 45%, #FFA9E9 85%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -79,6 +115,21 @@
       radial-gradient(40rem 28rem at 78% 88%, #D8F7C8 0%, transparent 58%),
       radial-gradient(34rem 24rem at 8% 92%, #FFE9DB 0%, transparent 56%),
       #FDFEFB;
+  }
+  /* Ночная версия героя: звёздное небо с лунным свечением */
+  .dark .hero-mesh {
+    background:
+      radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.9) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 28% 34%, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(2px 2px at 44% 12%, rgba(255,255,255,.8) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 26%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(2px 2px at 72% 16%, rgba(255,255,255,.9) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 86% 30%, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(2px 2px at 66% 44%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 18% 52%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(38rem 24rem at 82% 0%, rgba(191, 249, 63, 0.08) 0%, transparent 60%),
+      radial-gradient(34rem 22rem at 8% 96%, rgba(255, 169, 233, 0.07) 0%, transparent 56%),
+      linear-gradient(180deg, #10161A 0%, #0C1215 100%);
   }
   .ny-mesh {
     background:
@@ -107,8 +158,199 @@
   }
 }
 
+/* ---------------------------------------------------------------- */
+/* НОВОГОДНИЕ ДЕКОРАЦИИ                                             */
+/* ---------------------------------------------------------------- */
+
+/* Луна — только в тёмной теме */
+.moon {
+  display: none;
+  position: absolute;
+  top: 88px;
+  right: 11%;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 34%, #FFFDF3 0%, #F7F4E6 58%, #EAE4CE 100%);
+  box-shadow:
+    inset -20px -12px 0 0 #10161A,
+    0 0 48px 14px rgba(247, 244, 230, 0.28);
+  animation: moonGlow 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.dark .moon { display: block; }
+@keyframes moonGlow {
+  0%, 100% { box-shadow: inset -20px -12px 0 0 #10161A, 0 0 44px 12px rgba(247,244,230,.26); }
+  50%      { box-shadow: inset -20px -12px 0 0 #10161A, 0 0 64px 20px rgba(247,244,230,.38); }
+}
+
+/* Восходящее солнце — только в светлой теме */
+.sunrise {
+  position: absolute;
+  bottom: -96px;
+  right: 13%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #FFE082 0%, #FFC24D 52%, rgba(255, 194, 77, 0) 74%);
+  box-shadow: 0 0 90px 42px rgba(255, 205, 92, 0.5);
+  animation: sunPulse 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.dark .sunrise { display: none; }
+@keyframes sunPulse {
+  0%, 100% { box-shadow: 0 0 80px 36px rgba(255,205,92,.45); }
+  50%      { box-shadow: 0 0 110px 52px rgba(255,205,92,.6); }
+}
+
+/* ---------------------------------------------------------------- */
+/* Зимнее небо: звёздное поле (мерцает) и северное сияние — в тёмной теме */
+
+.starfield {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.dark .starfield { display: block; }
+.starfield::before,
+.starfield::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+.starfield::before {
+  background-image:
+    radial-gradient(2px 2px at 6% 14%, rgba(255,255,255,.95) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 13% 38%, rgba(255,255,255,.65) 50%, transparent 51%),
+    radial-gradient(2px 2px at 19% 8%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 26% 30%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 33% 12%, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 41% 44%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(2px 2px at 47% 20%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 36%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 62% 10%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 69% 28%, rgba(255,255,255,.65) 50%, transparent 51%),
+    radial-gradient(2px 2px at 76% 16%, rgba(255,255,255,.95) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 83% 40%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(2px 2px at 90% 22%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 96% 34%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 9% 56%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(2px 2px at 22% 64%, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 58%, rgba(255,255,255,.65) 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 52%, rgba(255,255,255,.8) 50%, transparent 51%);
+}
+.starfield::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 22%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(2px 2px at 17% 50%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 30% 18%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 38% 34%, rgba(255,255,255,.95) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 52%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(2px 2px at 52% 6%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 66% 46%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 72% 24%, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 80% 60%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(2px 2px at 93% 12%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 97% 46%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 35% 70%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 72%, rgba(255,255,255,.6) 50%, transparent 51%);
+  animation-duration: 5.6s;
+  animation-delay: -2.1s;
+}
+@keyframes twinkle {
+  from { opacity: .45; transform: translateY(0); }
+  60%  { opacity: 1; }
+  to   { opacity: .55; transform: translateY(-2px); }
+}
+
+/* Северное сияние — холодное зимнее небо */
+.aurora {
+  display: none;
+  position: absolute;
+  top: -18%;
+  left: -12%;
+  right: -12%;
+  height: 62%;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 60% at 28% 42%, rgba(120, 255, 214, 0.10) 0%, transparent 70%),
+    radial-gradient(46% 55% at 62% 30%, rgba(255, 169, 233, 0.08) 0%, transparent 70%),
+    radial-gradient(42% 50% at 48% 62%, rgba(150, 180, 255, 0.09) 0%, transparent 70%),
+    radial-gradient(36% 45% at 82% 50%, rgba(120, 255, 214, 0.06) 0%, transparent 70%);
+  filter: blur(34px);
+  animation: auroraShift 13s ease-in-out infinite alternate;
+}
+.dark .aurora { display: block; }
+@keyframes auroraShift {
+  from { transform: translateX(-3%) rotate(-1.5deg) scaleY(1); opacity: .8; }
+  to   { transform: translateX(3%) rotate(1.5deg) scaleY(1.12); opacity: 1; }
+}
+
+/* ---------------------------------------------------------------- */
+/* Сугробы: снег, «накопившийся» поверх блока (волна с тенью) */
+
+.dark .card {
+  position: relative;
+}
+.dark .card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%2018'%20preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient%20id='s'%20x1='0'%20x2='0'%20y1='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23FFFFFF'/%3E%3Cstop%20offset='.8'%20stop-color='%23F1F7F1'/%3E%3Cstop%20offset='1'%20stop-color='%23D9E7DD'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d='M0,18L0,9C8,3,16,2,24,6C32,10,38,11,46,5C54,-1,62,0,70,6C76,11,84,11,92,5C100,-1,108,2,114,7C117,9,119,9,120,8L120,18Z'%20fill='url(%23s)'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: inherit;
+  filter: drop-shadow(0 2px 3px rgba(3, 8, 10, 0.45));
+  pointer-events: none;
+}
+
+/* Снежная шапка на стеклянных блоках (пилюля хедера, плитки отсчёта) */
+.dark .glass {
+  position: relative;
+}
+.dark .glass::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%2018'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0,18L0,10C10,5,18,4,28,8C38,12,48,12,58,6C68,0,78,1,88,7C96,12,106,10,114,7C117,6,119,7,120,8L120,18Z'%20fill='%23FDFEFB'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: inherit;
+  filter: drop-shadow(0 2px 3px rgba(3, 8, 10, 0.4));
+  pointer-events: none;
+}
+
+/* Снежный берег поверх тёмной полосы статистики */
+.stats-drift {
+  display: none;
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%2022'%20preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient%20id='t'%20x1='0'%20x2='0'%20y1='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23FFFFFF'/%3E%3Cstop%20offset='1'%20stop-color='%23E4EEE6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d='M0,22L0,10C10,4,20,3,30,8C40,13,50,14,60,7C70,0,80,2,90,9C98,14,110,12,120,6L120,22Z'%20fill='url(%23t)'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+.dark .stats-drift { display: block; }
+
 /* Тонкий скроллбар под стиль сайта */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: #F6F7F4; }
 ::-webkit-scrollbar-thumb { background: #C9D1CC; border-radius: 8px; border: 2px solid #F6F7F4; }
 ::-webkit-scrollbar-thumb:hover { background: #0B1215; }
+.dark ::-webkit-scrollbar-track { background: #10161A; }
+.dark ::-webkit-scrollbar-thumb { background: #39454B; border-color: #10161A; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #BFF93F; }
