@@ -7,10 +7,10 @@ export default function NichesMarquee() {
   const row = [...items, ...items] // дубль для бесшовного цикла
 
   return (
-    <section className="bg-white border-y border-ink-100 py-8 overflow-hidden" aria-hidden="true">
+    <section className="bg-surface border-y border-line py-8 overflow-hidden" aria-hidden="true">
       <Reveal>
         <div className="text-center mb-6">
-          <span className="text-xs uppercase tracking-[0.22em] text-ink-400 font-medium">
+          <span className="text-xs uppercase tracking-[0.22em] text-fg-400 font-medium">
             11 ниш для обмена — от технологий до путешествий
           </span>
         </div>
@@ -19,7 +19,7 @@ export default function NichesMarquee() {
             {row.map((label, i) => (
               <span
                 key={`${label}-${i}`}
-                className="chip bg-cream border border-ink-100 text-ink-600 px-5 py-2 text-sm whitespace-nowrap"
+                className="chip bg-surface-2 border border-line text-fg-600 px-5 py-2 text-sm whitespace-nowrap"
               >
                 {label}
               </span>
