@@ -46,15 +46,15 @@ export default function Snowfall() {
     resize()
     window.addEventListener('resize', resize)
 
-    const flakes: Flake[] = Array.from({ length: 70 }, () => ({
+    const flakes: Flake[] = Array.from({ length: 88 }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      r: 0.8 + Math.random() * 2.2,
-      vy: 0.35 + Math.random() * 0.85,
-      vx: (Math.random() - 0.5) * 0.3,
+      r: 0.8 + Math.random() * 2.4,
+      vy: 0.3 + Math.random() * 0.75,
+      vx: (Math.random() - 0.5) * 0.25,
       sway: 0.4 + Math.random() * 0.8,
       phase: Math.random() * Math.PI * 2,
-      opacity: 0.35 + Math.random() * 0.5,
+      opacity: 0.35 + Math.random() * 0.55,
     }))
 
     let t = 0
