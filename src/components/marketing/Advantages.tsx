@@ -36,13 +36,13 @@ const ADVANTAGES = [
 
 export default function Advantages() {
   return (
-    <section className="bg-white">
+    <section className="bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <Reveal className="text-center mb-12 sm:mb-16">
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-ink mb-4">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-fg mb-4">
             Почему обмен — <span className="text-gradient-lime-pink">умнее закупки</span>
           </h2>
-          <p className="text-ink-400 text-sm sm:text-base max-w-xl mx-auto">
+          <p className="text-fg-400 text-sm sm:text-base max-w-xl mx-auto">
             Пока другие платят за каждый показ, вы получаете ту же охватность за встречное размещение.
           </p>
         </Reveal>
@@ -54,8 +54,8 @@ export default function Advantages() {
                 <div className="w-12 h-12 rounded-2xl bg-lime-soft flex items-center justify-center mb-5 group-hover:bg-lime transition-colors duration-300">
                   <a.icon size={22} className="text-ink" />
                 </div>
-                <h3 className="font-semibold text-ink mb-2">{a.title}</h3>
-                <p className="text-sm text-ink-400 leading-relaxed">{a.text}</p>
+                <h3 className="font-semibold text-fg mb-2">{a.title}</h3>
+                <p className="text-sm text-fg-400 leading-relaxed">{a.text}</p>
               </div>
             </Reveal>
           ))}
